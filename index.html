@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="home" class="scene active">
+  <div id="count"></div>
+  <button id="gift" class="pill" disabled>Not yet, my love</button>
+  <button id="envelope" aria-label="Open me"><i></i><span>Open Me</span></button>
+  <div id="letterWindow" class="paper" hidden>
+    <button class="x" id="closeLetter" aria-label="Close">×</button>
+    <h1>For You, Dearest Nehan</h1>
+    <div id="story"></div>
+    <button id="continueBtn"><img src="images/continue.png" alt="continue"></button>
+    <div id="choices" hidden><button id="yes" class="pill">Yes</button> <button id="no" class="pill">No</button></div>
+  </div>
+</section>
+
+<section id="reveal" class="scene">
+  <p id="greeting" class="big"></p>
+  <button class="pill" id="toStreet">Come with me</button>
+</section>
+
+<section id="street" class="scene">
+  <p id="hint"></p>
+  <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#070b24"/><stop offset=".7" stop-color="#29336b"/><stop offset="1" stop-color="#7a6c9e"/></linearGradient>
+      <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8edff"/><stop offset="1" stop-color="#8c98c4"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#ffd27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="-1000" y="-900" width="2400" height="1340" fill="url(#sk)"/>
+    <circle cx="325" cy="75" r="70" fill="#cfd8ff" opacity=".08"/><circle cx="325" cy="75" r="26" fill="#f4f1ff"/><circle cx="316" cy="69" r="5" fill="#d9d5ee"/>
+    <g id="city"></g><g id="trees"></g>
+    <g id="skyWish" text-anchor="middle" font-size="25" fill="#fff6dc"></g>
+    <rect x="-1000" y="420" width="2400" height="400" fill="url(#sn)"/>
+    <path d="M-1000 424Q-60 402 40 424T200 420T420 424T1400 418V440H-1000Z" fill="#eef2ff"/>
+    <path d="M-1000 462H1400M-1000 488H1400" stroke="#7d89b4" stroke-width="1" stroke-dasharray="26 9" opacity=".6"/>
+    <g fill="#8792bd" opacity=".7"><ellipse cx="30" cy="452" rx="6" ry="3"/><ellipse cx="55" cy="447" rx="6" ry="3"/><ellipse cx="82" cy="453" rx="6" ry="3"/><ellipse cx="108" cy="448" rx="6" ry="3"/></g>
+    <g class="flicker"><path d="M55 145L-40 440H240Z" fill="#ffd27a" opacity=".17"/><ellipse cx="120" cy="434" rx="190" ry="30" fill="url(#glow)"/><circle cx="55" cy="140" r="65" fill="url(#glow)"/><path d="M44 124H66L61 154H49Z" fill="#ffe7ac"/></g>
+    <g stroke="#14111f" fill="none" stroke-width="3"><path d="M55 160V436" stroke-width="7"/><path d="M42 436H68M47 420H63M43 123H67L55 108ZM44 124L49 155H61L66 124M55 124V154M55 182q-22 2-18-16M55 182q22 2 18-16"/></g>
+    <g stroke="#3a2530" stroke-linecap="round"><path d="M180 333H385M180 350H385" stroke-width="9"/><path d="M178 384H388" stroke-width="10"/><path d="M188 330V432M378 330V432" stroke-width="6"/></g>
+    <path d="M181 327H384" stroke="#eef2ff" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#100d1c" stroke="#100d1c" stroke-linecap="round" stroke-linejoin="round">
+      <g><circle cx="264" cy="290" r="18"/><path d="M246 287Q248 266 270 270Q286 272 281 292Q266 278 246 287Z"/><path d="M264 318L268 376" stroke-width="32"/><path d="M265 378H236L232 430H220" stroke-width="15" fill="none"/>
+        <path d="M250 309Q264 320 280 309M274 314L280 348" stroke="#2f6b5a" stroke-width="10" fill="none"/></g>
+      <g id="walker"><path d="M128 266C104 268 112 294 102 330Q122 340 134 322L146 296Q148 268 128 266Z"/><circle cx="130" cy="287" r="16"/><path d="M128 308L108 390H150Z" stroke-width="10"/><path d="M122 390L116 430M138 390L145 430" stroke-width="9"/>
+        <path d="M118 307Q130 316 142 307M120 310L108 346" stroke="#b8324a" stroke-width="9" fill="none"/><path d="M130 320L148 345L168 342M126 322L112 348" stroke-width="8" fill="none"/></g>
+      <g id="sitter" fill="#2a2140" stroke="#2a2140"><path d="M212 378H194L184 430" stroke-width="15" fill="none"/>
+        <g id="herTop"><path d="M214 322L212 370" stroke-width="24" class="torso"/><g id="herHead"><path d="M213 281C188 283 197 310 186 345Q205 354 219 338L230 309Q235 282 213 281Z"/><circle cx="216" cy="301" r="16"/></g>
+        <path d="M203 321Q216 331 230 321M206 325L198 360" stroke="#b8324a" stroke-width="9" fill="none"/></g></g>
+    </g>
+    <g id="bouquet"><g stroke="#4d7a57" stroke-width="2"><path d="M0 0L-12-38M0 0V-44M0 0L12-37"/></g><g id="blooms"></g><path d="M-18-28L0 4L18-28Q0-18-18-28Z" fill="#efe3cf"/><path d="M-6-9L6-9M0-9l-7 9M0-9l7 9" stroke="#d9697f" stroke-width="2.5"/>
+      <g id="note" class="tap"><rect x="-12" y="-24" width="24" height="16" fill="#fffaf0" stroke="#b99"/><path d="M-12-24L0-14L12-24" fill="none" stroke="#b99"/><circle cx="0" cy="-14" r="3.5" fill="#9c2638"/></g></g>
+    <g fill="none" stroke="#1b1730" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path id="arm" d="M264 325L245 355L238 372"/><path id="herArm" d="M218 327L224 355L236 370"/></g>
+    <g id="cake" class="tap"><ellipse rx="25" ry="4" fill="#dfe3f5"/><rect x="-21" y="-22" width="42" height="22" rx="4" fill="#f6a9bd"/><path d="M-21-11H21" stroke="#fff3e4" stroke-width="4"/><path d="M-21-20q3 12 7 2t8 1t8 0t8 1t7 0t4-4v-4h-42Z" fill="#e4496a"/>
+      <g fill="#d81e3f"><path d="M-17-23q-3-9 4-9t4 9l-4 4Z M9-23q-3-9 4-9t4 9l-4 4Z M-4-22q-3-9 4-9t4 9l-4 4Z"/></g><path d="M-16-31h6M10-31h6M-3-30h6" stroke="#4f9a55" stroke-width="2"/>
+      <path d="M-8-24v-16M8-24v-16" stroke="#fff" stroke-width="3"/><g class="flames" fill="#ffd45c"><ellipse cx="-8" cy="-45" rx="3" ry="5"/><ellipse cx="8" cy="-45" rx="3" ry="5"/><circle cy="-44" r="20" fill="url(#glow)"/></g></g>
+    <g id="open"><path d="M236 345L255 350L274 345V368L255 373L236 368Z" fill="#fffaf0"/><path d="M255 350V373M241 353l9 2M241 360l9 2M260 355l9-2M260 362l9-2" stroke="#a99" fill="none"/></g>
+    <g id="heart" class="tap"><circle cx="240" cy="368" r="20" fill="url(#glow)"/><path class="pulse" d="M240 378C222 366 229 353 240 362C251 353 258 366 240 378Z" fill="#e3183d" stroke="#ff9aab"/></g>
+  </svg>
+  <button class="pill" id="manual" hidden>Blow them out</button>
+  <button class="pill" id="toFinal" hidden>One last thing</button>
+</section>
+
+<div id="modal" hidden><div class="paper" id="bdayPaper"><p id="bdayText"></p><button class="pill" id="toBench">I've read it</button></div></div>
+
+<audio id="bgMusic" src="images/background-music.mp3" loop></audio>
+<audio id="song2" src="images/birthday-song.mp3"></audio>
+<audio id="song3" src="images/birthday-song-2.mp3" loop></audio>
+<audio id="song4" src="images/after-voice.mp3" loop></audio>
+<audio id="voice" src="images/voice.m4a"></audio>
+<script src="js/script.js"></script>
+</body>
+</html>
